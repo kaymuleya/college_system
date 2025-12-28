@@ -1,0 +1,17 @@
+<h4>Tutor - Continuous Assessments (CA)</h4>
+
+<form method="POST" class="mb-4">
+    <input class="form-control mt-2" type="text" name="title" placeholder="CA Title" required>
+    <textarea class="form-control mt-2" name="description" placeholder="CA Description" required></textarea>
+    <button class="btn btn-primary mt-2">Post CA</button>
+</form>
+
+<h5>Posted CAs</h5>
+<ul class="list-group mt-2">
+    {% for c in cas %}
+        <li class="list-group-item">
+            <strong>{{ c.title }}</strong> - Posted: {{ c.created_at.strftime('%d-%b-%Y') }} <br>
+            {{ c.description }}
+        </li>
+    {% endfor %}
+</ul>

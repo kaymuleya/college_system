@@ -1,0 +1,21 @@
+<h4>Academic Dashboard - Assignments & CAs</h4>
+
+<h5>Assignments</h5>
+<ul class="list-group mt-2">
+    {% for a in assignments %}
+        <li class="list-group-item">
+            <strong>{{ a.title }}</strong> - Due: {{ a.due_date.strftime('%d-%b-%Y') }} <br>
+            {{ a.description }}
+        </li>
+    {% endfor %}
+</ul>
+
+<h5 class="mt-4">Continuous Assessments (CAs)</h5>
+<ul class="list-group mt-2">
+    {% for c in cas %}
+        <li class="list-group-item">
+            <strong>{{ c.title }}</strong> - Posted: {{ c.created_at.strftime('%d-%b-%Y') }} <br>
+            {{ c.description }}
+        </li>
+    {% endfor %}
+</ul>

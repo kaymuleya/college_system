@@ -1,0 +1,19 @@
+<h4>Principal Dashboard - Final Approval</h4>
+
+{% for reg in registrations %}
+<div class="card p-3 mb-2 shadow">
+    Student ID: {{ reg.student_id }} <br>
+    Amount Paid: {{ reg.amount_paid }} ZMW ({{ "%.2f"|format(reg.fee_percentage()) }}%) <br>
+    Requirements Met: {% if reg.requirements_met %} ✅ {% else %} ❌ {% endif %} <br>
+    Clinical Approved: ✅ <br>
+    Accounts Approved: ✅ <br>
+    {% if reg.approved_by_principal %}
+        <span class="badge bg-success">Approved ✅</span>
+    {% else %}
+        <form method="POST">
+            <input type="hidden" name="reg_id" value="{{ reg.id }}">
+            <button class="btn btn-danger btn-sm mt-2">Final Approve</button>
+        </form>
+    {% endif %}
+</div>
+{% endfor %}

@@ -1,0 +1,31 @@
+<h4>Edit Requirements</h4>
+
+<form method="POST">
+    <div class="mb-3">
+        <label>Requirement Name</label>
+        <input class="form-control" type="text" name="req_name" placeholder="e.g. 1 Ream of Plain Paper" required>
+    </div>
+    <div class="mb-3">
+        <label>Intake</label>
+        <input class="form-control" type="text" name="intake" placeholder="e.g. 2025 Jan Intake" required>
+    </div>
+    <button class="btn btn-success">Add Requirement</button>
+</form>
+
+<hr>
+
+<h5>Existing Requirements</h5>
+<ul class="list-group">
+    {% for req in requirements %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            {{ req.name }} ({{ req.intake }}) 
+            {% if req.active %}
+                <span class="badge bg-success">Active</span>
+            {% else %}
+                <span class="badge bg-secondary">Inactive</span>
+            {% endif %}
+            <a href="/clinical/requirements/toggle/{{ req.id }}" class="btn btn-sm btn-warning">Toggle</a>
+            <a href="/clinical/requirements/delete/{{ req.id }}" class="btn btn-sm btn-danger">Delete</a>
+        </li>
+    {% endfor %}
+</ul>
